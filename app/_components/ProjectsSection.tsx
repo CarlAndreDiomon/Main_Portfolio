@@ -61,7 +61,7 @@ export default function ProjectsSection() {
               Portfolio
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4">
-              Featured <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Projects</span>
+              Featured <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Projects</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -102,7 +102,7 @@ export default function ProjectsSection() {
             💻 Portfolio
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">
-            Featured <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Projects</span>
+            Featured <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Projects</span>
           </h2>
           <p className="text-zinc-400 text-base sm:text-lg">
             A curated collection of scalable web applications, real-time systems, and creative tools.
@@ -146,7 +146,7 @@ export default function ProjectsSection() {
               </div>
 
               {/* Content Body */}
-              <div className="flex flex-col flex-grow p-6">
+              <div className="flex flex-col grow p-6">
                 <span
                   className={`inline-flex self-start px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border mb-3 ${
                     STATUS_BADGES[p.status] ?? STATUS_BADGES.completed
@@ -159,7 +159,7 @@ export default function ProjectsSection() {
                   {p.title}
                 </h3>
 
-                <p className="text-zinc-400 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
+                <p className="text-zinc-400 text-sm leading-relaxed mb-6 grow line-clamp-3">
                   {p.description}
                 </p>
 

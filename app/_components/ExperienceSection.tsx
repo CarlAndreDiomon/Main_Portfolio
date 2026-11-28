@@ -55,7 +55,7 @@ export default function ExperienceSection() {
               💼 Career
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4">
-              Work <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">History</span>
+              Work <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">History</span>
             </h2>
           </div>
           <div className="space-y-6">
@@ -91,7 +91,7 @@ export default function ExperienceSection() {
             💼 Journey
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">
-            Work <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Experience</span>
+            Work <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Experience</span>
           </h2>
           <p className="text-zinc-400 text-base sm:text-lg">
             Where I have worked, what I have built, and the impact delivered.

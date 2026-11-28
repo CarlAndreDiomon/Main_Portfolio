@@ -15,6 +15,7 @@ export default defineSchema({
     tagline: v.string(),
     bio: v.string(),
     avatarUrl: v.optional(v.string()),
+    avatarStorageId: v.optional(v.id("_storage")),
     resumeUrl: v.optional(v.string()),
     location: v.optional(v.string()),
     email: v.optional(v.string()),

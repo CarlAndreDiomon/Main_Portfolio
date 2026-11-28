@@ -55,7 +55,7 @@ export default function Footer() {
         <div>
           <span className="font-mono text-xl font-bold tracking-tight text-white inline-flex items-center gap-1">
             <span className="text-violet-400">&lt;</span>
-            <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent font-sans">
+            <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent font-sans">
               Portfolio
             </span>
             <span className="text-violet-400">/&gt;</span>

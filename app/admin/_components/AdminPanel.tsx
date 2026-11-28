@@ -12,6 +12,8 @@ import ExperienceAdmin from "./panels/ExperienceAdmin";
 import AchievementsAdmin from "./panels/AchievementsAdmin";
 import SocialsAdmin from "./panels/SocialsAdmin";
 import MessagesAdmin from "./panels/MessagesAdmin";
+import Link from "next/link";
+import { ArrowLeftFromLine } from "lucide";
 
 type Panel =
   | "hero"
@@ -86,8 +88,10 @@ function LoginScreen({
       {/* Ambient background glows */}
       <div className="absolute -top-32 -left-32 w-96 h-96 bg-violet-600/20 rounded-full blur-[128px] pointer-events-none" />
       <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-cyan-500/15 rounded-full blur-[128px] pointer-events-none" />
-
+      
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-[#12121c] p-5 shadow-2xl backdrop-blur-xl sm:p-8">
+        <Link href={"/"}>Back</Link>
+        
         <div className="mb-6 text-center sm:mb-8">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-500/20 bg-violet-500/10 text-2xl shadow-inner">
             🔐

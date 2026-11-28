@@ -9,7 +9,7 @@
 }
 
 .actions {
-  @apply mt-3 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-5;
+  @apply mt-3 flex flex-wrap items-center gap-3 border-t border-(--border) pt-5;
 }
 
 .savedMsg {
@@ -21,7 +21,7 @@
 }
 
 .listTitle {
-  @apply text-base font-bold text-[var(--text-secondary)];
+  @apply text-base font-bold text-(--text-secondary);
 }
 
 .list {
@@ -29,7 +29,7 @@
 }
 
 .listItem {
-  @apply flex flex-col items-stretch gap-4 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-4 py-4 transition-colors duration-200 hover:border-[var(--border-hover)] sm:flex-row sm:items-center sm:px-5;
+  @apply flex flex-col items-stretch gap-4 rounded-xl border border-(--border) bg-(--bg-card) px-4 py-4 transition-colors duration-200 hover:border-(--border-hover) sm:flex-row sm:items-center sm:px-5;
 }
 
 .listItemInfo {
@@ -37,11 +37,11 @@
 }
 
 .listItemTitle {
-  @apply mb-0.5 overflow-hidden text-ellipsis whitespace-nowrap text-[0.9375rem] font-semibold text-[var(--text-primary)];
+  @apply mb-0.5 overflow-hidden text-ellipsis whitespace-nowrap text-[0.9375rem] font-semibold text-(--text-primary);
 }
 
 .listItemMeta {
-  @apply text-[0.8125rem] text-[var(--text-muted)];
+  @apply text-[0.8125rem] text-(--text-muted);
 }
 
 .listItemActions {
@@ -65,15 +65,15 @@
 }
 
 .formSection {
-  @apply flex flex-col gap-6 rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] p-4 sm:p-8;
+  @apply flex flex-col gap-6 rounded-2xl border border-(--border) bg-(--bg-secondary) p-4 sm:p-8;
 }
 
 .formSectionTitle {
-  @apply mb-1 border-b border-[var(--border)] pb-3 text-[0.9375rem] font-bold text-[var(--text-primary)];
+  @apply mb-1 border-b border-(--border) pb-3 text-[0.9375rem] font-bold text-(--text-primary);
 }
 
 .empty {
-  @apply p-8 text-center text-[0.9rem] text-[var(--text-muted)];
+  @apply p-8 text-center text-[0.9rem] text-(--text-muted);
 }
 
 .tagInput {
@@ -101,11 +101,11 @@
 }
 
 .divider {
-  @apply my-2 h-px bg-[var(--border)];
+  @apply my-2 h-px bg-(--border);
 }
 
 .checkbox {
-  @apply flex cursor-pointer items-center gap-2 text-[0.9rem] text-[var(--text-secondary)];
+  @apply flex cursor-pointer items-center gap-2 text-[0.9rem] text-(--text-secondary);
 }
 
 .checkbox input {
@@ -113,7 +113,7 @@
 }
 
 .msgCard {
-  @apply flex flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5;
+  @apply flex flex-col gap-2 rounded-xl border border-(--border) bg-(--bg-card) p-5;
 }
 
 .unread {
@@ -129,7 +129,7 @@
 }
 
 .msgMeta {
-  @apply text-[0.8125rem] text-[var(--text-muted)];
+  @apply text-[0.8125rem] text-(--text-muted);
 }
 
 .msgSubject {
@@ -137,7 +137,7 @@
 }
 
 .msgBody {
-  @apply text-[0.9rem] leading-relaxed text-[var(--text-secondary)];
+  @apply text-[0.9rem] leading-relaxed text-(--text-secondary);
 }
 
 .msgActions {
@@ -157,6 +157,20 @@
   min-width: 0;
   align-items: center;
   gap: 1rem;
+}
+
+.heroImageDropzone {
+  padding: 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.75rem;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.heroImageDropzone[data-dragging="true"] {
+  border-color: var(--accent);
+  background: var(--accent-glow);
 }
 
 .projectImagePreview,

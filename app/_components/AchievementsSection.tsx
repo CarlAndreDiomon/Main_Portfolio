@@ -58,7 +58,7 @@ export default function AchievementsSection() {
               🏆 Honors
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4">
-              Certifications &amp; <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Awards</span>
+              Certifications &amp; <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Awards</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -91,7 +91,7 @@ export default function AchievementsSection() {
             🏆 Honors &amp; Credentials
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">
-            Certifications &amp; <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Awards</span>
+            Certifications &amp; <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Awards</span>
           </h2>
           <p className="text-zinc-400 text-base sm:text-lg">
             Recognitions, professional credentials, and major industry milestones.
@@ -104,11 +104,11 @@ export default function AchievementsSection() {
               key={item._id}
               className="flex gap-4 p-6 rounded-2xl bg-[#12121c] border border-white/10 hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-500/5 transition-all duration-300"
             >
-              <div className="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-2xl flex-shrink-0 shadow-inner">
+              <div className="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-2xl shrink-0 shadow-inner">
                 {CAT_ICONS[item.category] ?? "✨"}
               </div>
 
-              <div className="flex flex-col flex-grow">
+              <div className="flex flex-col grow">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <span className="inline-flex self-start text-[11px] font-semibold text-violet-400 uppercase tracking-wider">
                     {item.category}

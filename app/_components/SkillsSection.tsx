@@ -31,7 +31,7 @@ export default function SkillsSection() {
               ⚡ Skills
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4">
-              Tech <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Stack</span>
+              Tech <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Stack</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -69,7 +69,7 @@ export default function SkillsSection() {
             ⚡ Tech Stack
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">
-            Skills &amp; <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Expertise</span>
+            Skills &amp; <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Expertise</span>
           </h2>
           <p className="text-zinc-400 text-base sm:text-lg">
             Languages, frameworks, and modern tools I leverage to build mission-critical products.
@@ -111,7 +111,7 @@ export default function SkillsSection() {
                         </div>
                         <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-500"
+                            className="h-full rounded-full bg-linear-to-r from-violet-500 to-cyan-400 transition-all duration-500"
                             style={{ width: `${skill.level}%` }}
                           />
                         </div>

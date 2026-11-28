@@ -40,7 +40,7 @@ export default function ContactSection() {
             📬 Get In Touch
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">
-            Let&apos;s <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Connect</span>
+            Let&apos;s <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Connect</span>
           </h2>
           <p className="text-zinc-400 text-base sm:text-lg">
             Have a project in mind, an engineering problem to solve, or just want to chat?
@@ -51,7 +51,7 @@ export default function ContactSection() {
           {/* Info Cards Column */}
           <div className="lg:col-span-5 flex flex-col gap-4">
             <div className="flex items-center gap-4 p-5 rounded-2xl bg-[#12121c] border border-white/10 hover:border-violet-500/30 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+              <div className="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-400 flex items-center justify-center shrink-0 shadow-inner">
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
@@ -64,7 +64,7 @@ export default function ContactSection() {
             </div>
 
             <div className="flex items-center gap-4 p-5 rounded-2xl bg-[#12121c] border border-white/10 hover:border-violet-500/30 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 shadow-inner">
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                   <circle cx="12" cy="10" r="3" />
@@ -77,7 +77,7 @@ export default function ContactSection() {
             </div>
 
             <div className="flex items-center gap-4 p-5 rounded-2xl bg-[#12121c] border border-white/10 hover:border-violet-500/30 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+              <div className="w-12 h-12 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center shrink-0 shadow-inner">
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="12" cy="12" r="10" />
                   <polyline points="12 6 12 12 16 14" />
@@ -162,7 +162,7 @@ export default function ContactSection() {
 
             {status === "sent" && (
               <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm flex items-center gap-2">
-                <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                 </svg>
                 Message sent successfully! It has been recorded in the database.
