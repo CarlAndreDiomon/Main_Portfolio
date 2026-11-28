@@ -380,39 +380,6 @@
   font-size: 0.75rem;
 }
 
-.proficiency {
-  display: flex;
-  min-width: 5rem;
-  flex: 1;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.progressTrack {
-  height: 0.5rem;
-  min-width: 2.5rem;
-  flex: 1;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--border);
-}
-
-.progressFill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: #38bdf8;
-}
-
-.skillLevel {
-  min-width: 2.5rem;
-  color: var(--text-primary);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  text-align: right;
-}
-
 .skillActions {
   display: flex;
   flex: 0 0 auto;
@@ -499,31 +466,6 @@
   color: var(--text-muted);
   font-size: 0.8125rem;
   font-weight: 400;
-}
-
-.proficiencyHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.proficiencyValue {
-  color: var(--text-primary);
-  font-size: 0.875rem;
-  font-weight: 650;
-}
-
-.proficiencyRange {
-  width: 100%;
-  margin: 0.35rem 0;
-  accent-color: #38bdf8;
-}
-
-.rangeLabels {
-  display: flex;
-  justify-content: space-between;
-  color: var(--text-muted);
-  font-size: 0.75rem;
 }
 
 .displayOptions {

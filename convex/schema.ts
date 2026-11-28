@@ -52,8 +52,8 @@ export default defineSchema({
   // Skills / Tech stack
   skills: defineTable({
     name: v.string(),
-    category: v.string(), // "Frontend" | "Backend" | "Database" | "DevOps" | "Tools"
-    level: v.number(), // 0-100
+    category: v.string(), // "Languages" | "Frontend" | "Backend" | "Database" | "DevOps" | "Tools"
+    level: v.optional(v.number()), // legacy proficiency; no longer displayed or managed
     icon: v.optional(v.string()),
     order: v.number(),
   }),

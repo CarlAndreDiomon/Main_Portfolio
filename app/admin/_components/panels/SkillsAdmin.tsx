@@ -7,8 +7,8 @@ import { Id } from "../../../../convex/_generated/dataModel";
 import Skeleton from "../../../_components/Skeleton";
 import styles from "./Panel.module.css";
 
-const EMPTY = { name: "", category: "Frontend", level: 80, icon: "", order: 0 };
-const CATEGORIES = ["Frontend", "Backend", "Database", "DevOps", "Tools", "Other"];
+const EMPTY = { name: "", category: "Frontend", icon: "", order: 0 };
+const CATEGORIES = ["Languages", "Frontend", "Backend", "Database", "DevOps", "Tools", "Other"];
 
 export default function SkillsAdmin() {
   const skills = useQuery(api.skills.list);
@@ -22,12 +22,12 @@ export default function SkillsAdmin() {
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
 
-  const setField = (field: "name" | "category" | "level" | "icon" | "order") =>
+  const setField = (field: "name" | "category" | "icon" | "order") =>
     (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
       const value = event.target.value;
       setForm((current) => ({
         ...current,
-        [field]: field === "level" || field === "order" ? Number(value) : value,
+        [field]: field === "order" ? Number(value) : value,
       }));
       setSaved(false);
       setError("");
@@ -44,7 +44,6 @@ export default function SkillsAdmin() {
     setForm({
       name: skill.name,
       category: skill.category,
-      level: skill.level,
       icon: skill.icon ?? "",
       order: skill.order,
     });
@@ -148,18 +147,6 @@ export default function SkillsAdmin() {
                     <h4 className={styles.skillName}>{skill.name}</h4>
                     <span className={styles.skillCategory}>{skill.category}</span>
                   </div>
-                  <div className={styles.proficiency}>
-                    <div className={styles.progressTrack}
-                      role="progressbar"
-                      aria-label={`${skill.name} proficiency`}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={skill.level}
-                    >
-                      <span className={styles.progressFill} style={{ width: `${skill.level}%` }} />
-                    </div>
-                    <span className={styles.skillLevel}>{skill.level}%</span>
-                  </div>
                 </div>
                 <div className={styles.skillActions}>
                   <button
@@ -227,27 +214,6 @@ export default function SkillsAdmin() {
                   <option key={category}>{category}</option>
                 ))}
               </select>
-            </div>
-          </div>
-
-          <div className={styles.field}>
-            <div className={styles.proficiencyHeader}>
-              <label className={styles.fieldLabel} htmlFor="skill-level">Proficiency</label>
-              <output className={styles.proficiencyValue} htmlFor="skill-level">{form.level}%</output>
-            </div>
-            <input
-              id="skill-level"
-              type="range"
-              min={0}
-              max={100}
-              value={form.level}
-              onChange={setField("level")}
-              className={styles.proficiencyRange}
-            />
-            <div className={styles.rangeLabels} aria-hidden="true">
-              <span>Beginner</span>
-              <span>Proficient</span>
-              <span>Expert</span>
             </div>
           </div>
 

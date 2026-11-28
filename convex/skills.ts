@@ -15,7 +15,6 @@ export const create = mutation({
   args: {
     name: v.string(),
     category: v.string(),
-    level: v.number(),
     icon: v.optional(v.string()),
     order: v.number(),
   },
@@ -31,7 +30,6 @@ export const update = mutation({
     id: v.id("skills"),
     name: v.optional(v.string()),
     category: v.optional(v.string()),
-    level: v.optional(v.number()),
     icon: v.optional(v.string()),
     order: v.optional(v.number()),
   },

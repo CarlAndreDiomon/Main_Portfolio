@@ -8,16 +8,16 @@ import Skeleton from "./Skeleton";
 import SectionHeading from "./SectionHeading";
 
 const DEMO_SKILLS = [
-  { _id: "s1", name: "React / Next.js 15+", category: "Frontend", level: 95, order: 0 },
-  { _id: "s2", name: "TypeScript", category: "Frontend", level: 92, order: 1 },
-  { _id: "s3", name: "Tailwind CSS", category: "Frontend", level: 96, order: 2 },
-  { _id: "s4", name: "Node.js / Express", category: "Backend", level: 90, order: 0 },
-  { _id: "s5", name: "Convex / GraphQL", category: "Backend", level: 88, order: 1 },
-  { _id: "s6", name: "Python / FastAPI", category: "Backend", level: 82, order: 2 },
-  { _id: "s7", name: "PostgreSQL & Prisma", category: "Database", level: 86, order: 0 },
-  { _id: "s8", name: "Redis & Vector DBs", category: "Database", level: 80, order: 1 },
-  { _id: "s9", name: "Docker & Kubernetes", category: "DevOps", level: 78, order: 0 },
-  { _id: "s10", name: "CI/CD & Cloudflare", category: "DevOps", level: 85, order: 1 },
+  { _id: "s1", name: "React / Next.js 15+", category: "Frontend", order: 0 },
+  { _id: "s2", name: "TypeScript", category: "Frontend", order: 1 },
+  { _id: "s3", name: "Tailwind CSS", category: "Frontend", order: 2 },
+  { _id: "s4", name: "Node.js / Express", category: "Backend", order: 0 },
+  { _id: "s5", name: "Convex / GraphQL", category: "Backend", order: 1 },
+  { _id: "s6", name: "Python / FastAPI", category: "Backend", order: 2 },
+  { _id: "s7", name: "PostgreSQL & Prisma", category: "Database", order: 0 },
+  { _id: "s8", name: "Redis & Vector DBs", category: "Database", order: 1 },
+  { _id: "s9", name: "Docker & Kubernetes", category: "DevOps", order: 0 },
+  { _id: "s10", name: "CI/CD & Cloudflare", category: "DevOps", order: 1 },
 ];
 
 const SKILL_GROUPS: {
@@ -25,6 +25,7 @@ const SKILL_GROUPS: {
   categories: readonly string[];
   Icon: LucideIcon;
 }[] = [
+  { title: "Languages", categories: ["Languages"], Icon: Code2 },
   { title: "Frontend Development", categories: ["Frontend"], Icon: Monitor },
   { title: "Backend & Databases", categories: ["Backend", "Database"], Icon: Database },
   { title: "Tools & Cloud", categories: ["DevOps", "Tools"], Icon: Cloud },
@@ -118,8 +119,8 @@ export default function SkillsSection() {
                 {groupSkills.map((skill) => (
                   <span
                     key={skill._id}
-                    title={`${skill.name}: ${skill.level}%`}
-                    aria-label={`${skill.name}: ${skill.level}% proficiency`}
+                    title={skill.name}
+                    aria-label={skill.name}
                     className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--bg-primary) px-3 py-2 text-sm text-(--text-secondary)"
                   >
                     <span aria-hidden="true" className="size-1.5 rounded-full bg-sky-500" />
