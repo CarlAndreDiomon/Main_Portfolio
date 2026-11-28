@@ -7,8 +7,16 @@ import { Id } from "../../../../convex/_generated/dataModel";
 import Skeleton from "../../../_components/Skeleton";
 import styles from "./Panel.module.css";
 
-const EMPTY = { name: "", category: "Frontend", icon: "", order: 0 };
-const CATEGORIES = ["Languages", "Frontend", "Backend", "Database", "DevOps", "Tools", "Other"];
+const EMPTY = { name: "", category: "Programming Languages", icon: "", order: 0 };
+const CATEGORIES = [
+  "Programming Languages",
+  "UI/UX",
+  "Frameworks & Libraries",
+  "BaaS & Cloud Infrastructure",
+  "Databases",
+  "Tools & Technologies",
+  "Operating Systems",
+];
 
 export default function SkillsAdmin() {
   const skills = useQuery(api.skills.list);

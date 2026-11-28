@@ -8,16 +8,30 @@ import Skeleton from "./Skeleton";
 import SectionHeading from "./SectionHeading";
 
 const DEMO_SKILLS = [
-  { _id: "s1", name: "React / Next.js 15+", category: "Frontend", order: 0 },
-  { _id: "s2", name: "TypeScript", category: "Frontend", order: 1 },
-  { _id: "s3", name: "Tailwind CSS", category: "Frontend", order: 2 },
-  { _id: "s4", name: "Node.js / Express", category: "Backend", order: 0 },
-  { _id: "s5", name: "Convex / GraphQL", category: "Backend", order: 1 },
-  { _id: "s6", name: "Python / FastAPI", category: "Backend", order: 2 },
-  { _id: "s7", name: "PostgreSQL & Prisma", category: "Database", order: 0 },
-  { _id: "s8", name: "Redis & Vector DBs", category: "Database", order: 1 },
-  { _id: "s9", name: "Docker & Kubernetes", category: "DevOps", order: 0 },
-  { _id: "s10", name: "CI/CD & Cloudflare", category: "DevOps", order: 1 },
+  { _id: "s1", name: "C#", category: "Programming Languages", order: 0 },
+  { _id: "s2", name: "JavaScript", category: "Programming Languages", order: 1 },
+  { _id: "s3", name: "HTML", category: "UI/UX", order: 0 },
+  { _id: "s4", name: "CSS", category: "UI/UX", order: 1 },
+  { _id: "s5", name: "TailwindCSS", category: "UI/UX", order: 2 },
+  { _id: "s6", name: "DaisyUI", category: "UI/UX", order: 3 },
+  { _id: "s7", name: "AdobeXD", category: "UI/UX", order: 4 },
+  { _id: "s8", name: "ReactJS", category: "Frameworks & Libraries", order: 0 },
+  { _id: "s9", name: "VueJS", category: "Frameworks & Libraries", order: 1 },
+  { _id: "s10", name: "NodeJS", category: "Frameworks & Libraries", order: 2 },
+  { _id: "s11", name: "ExpressJS", category: "Frameworks & Libraries", order: 3 },
+  { _id: "s12", name: "Convex", category: "BaaS & Cloud Infrastructure", order: 0 },
+  { _id: "s13", name: "Vercel", category: "BaaS & Cloud Infrastructure", order: 1 },
+  { _id: "s14", name: "Railway", category: "BaaS & Cloud Infrastructure", order: 2 },
+  { _id: "s15", name: "MySQL", category: "Databases", order: 0 },
+  { _id: "s16", name: "MongoDB", category: "Databases", order: 1 },
+  { _id: "s17", name: "PostgreSQL", category: "Databases", order: 2 },
+  { _id: "s18", name: "Git", category: "Tools & Technologies", order: 0 },
+  { _id: "s19", name: "GitHub", category: "Tools & Technologies", order: 1 },
+  { _id: "s20", name: "Docker", category: "Tools & Technologies", order: 2 },
+  { _id: "s21", name: "VS Code", category: "Tools & Technologies", order: 3 },
+  { _id: "s22", name: "Visual Studio 2022", category: "Tools & Technologies", order: 4 },
+  { _id: "s23", name: "Windows", category: "Operating Systems", order: 0 },
+  { _id: "s24", name: "Linux (WSL2 Ubuntu)", category: "Operating Systems", order: 1 },
 ];
 
 const SKILL_GROUPS: {
@@ -25,10 +39,13 @@ const SKILL_GROUPS: {
   categories: readonly string[];
   Icon: LucideIcon;
 }[] = [
-  { title: "Languages", categories: ["Languages"], Icon: Code2 },
-  { title: "Frontend Development", categories: ["Frontend"], Icon: Monitor },
-  { title: "Backend & Databases", categories: ["Backend", "Database"], Icon: Database },
-  { title: "Tools & Cloud", categories: ["DevOps", "Tools"], Icon: Cloud },
+  { title: "Programming Languages", categories: ["Programming Languages"], Icon: Code2 },
+  { title: "UI/UX", categories: ["UI/UX"], Icon: Monitor },
+  { title: "Frameworks & Libraries", categories: ["Frameworks & Libraries"], Icon: Code2 },
+  { title: "BaaS & Cloud Infrastructure", categories: ["BaaS & Cloud Infrastructure"], Icon: Cloud },
+  { title: "Databases", categories: ["Databases"], Icon: Database },
+  { title: "Tools & Technologies", categories: ["Tools & Technologies"], Icon: Monitor },
+  { title: "Operating Systems", categories: ["Operating Systems"], Icon: Monitor },
 ];
 
 export default function SkillsSection() {
