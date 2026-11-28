@@ -7,7 +7,10 @@ import { api } from "../../../../convex/_generated/api";
 import { Id, type Doc } from "../../../../convex/_generated/dataModel";
 import styles from "./Panel.module.css";
 
-type HeroData = Doc<"hero"> & { avatarImageUrl: string | null };
+type HeroData = Doc<"hero"> & {
+  avatarImageUrl: string | null;
+  resumeFileUrl: string | null;
+};
 
 export default function HeroAdmin() {
   const hero = useQuery(api.hero.get);
@@ -31,16 +34,22 @@ function HeroAdminForm({ hero }: { hero: HeroData | null }) {
     avatarStorageId: hero?.avatarStorageId ?? null as Id<"_storage"> | null,
     imagePreviewUrl: hero?.avatarImageUrl ?? hero?.avatarUrl ?? "",
     resumeUrl: hero?.resumeUrl ?? "",
+    resumeStorageId: hero?.resumeStorageId ?? null as Id<"_storage"> | null,
     location: hero?.location ?? "",
     email: hero?.email ?? "",
   }));
   const [pendingImage, setPendingImage] = useState<File | null>(null);
+  const [pendingResume, setPendingResume] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+  const [resumeError, setResumeError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
+  const [isResumeDragging, setIsResumeDragging] = useState(false);
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const resumeInputRef = useRef<HTMLInputElement>(null);
   const dragCounterRef = useRef(0);
+  const resumeDragCounterRef = useRef(0);
 
   useEffect(() => {
     const previewUrl = form.imagePreviewUrl;
@@ -74,8 +83,39 @@ function HeroAdminForm({ hero }: { hero: HeroData | null }) {
     }));
   };
 
+  const acceptResume = (file?: File) => {
+    if (!file) return;
+
+    if (
+      !file.name.toLowerCase().endsWith(".pdf") ||
+      (file.type !== "" && file.type !== "application/pdf")
+    ) {
+      setResumeError("Choose a PDF file.");
+      if (resumeInputRef.current) resumeInputRef.current.value = "";
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setResumeError("The PDF must be 10 MB or smaller.");
+      if (resumeInputRef.current) resumeInputRef.current.value = "";
+      return;
+    }
+
+    setResumeError("");
+    setSaved(false);
+    setPendingResume(file);
+    setForm((current) => ({
+      ...current,
+      resumeUrl: "",
+      resumeStorageId: null,
+    }));
+  };
+
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     acceptImage(e.currentTarget.files?.[0]);
+  };
+
+  const handleResumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    acceptResume(e.currentTarget.files?.[0]);
   };
 
   const handleDragEnter = (e: React.DragEvent<HTMLDivElement>) => {
@@ -96,6 +136,26 @@ function HeroAdminForm({ hero }: { hero: HeroData | null }) {
     dragCounterRef.current = 0;
     setIsDragging(false);
     acceptImage(e.dataTransfer.files[0]);
+  };
+
+  const handleResumeDragEnter = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    if (saving || !Array.from(e.dataTransfer.types).includes("Files")) return;
+    resumeDragCounterRef.current += 1;
+    setIsResumeDragging(true);
+  };
+
+  const handleResumeDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    resumeDragCounterRef.current = Math.max(0, resumeDragCounterRef.current - 1);
+    if (resumeDragCounterRef.current === 0) setIsResumeDragging(false);
+  };
+
+  const handleResumeDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    resumeDragCounterRef.current = 0;
+    setIsResumeDragging(false);
+    acceptResume(e.dataTransfer.files[0]);
   };
 
   const handleAvatarUrlChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -125,6 +185,30 @@ function HeroAdminForm({ hero }: { hero: HeroData | null }) {
     if (imageInputRef.current) imageInputRef.current.value = "";
   };
 
+  const handleResumeUrlChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setResumeError("");
+    setSaved(false);
+    setPendingResume(null);
+    setForm((current) => ({
+      ...current,
+      resumeUrl: e.target.value,
+      resumeStorageId: null,
+    }));
+    if (resumeInputRef.current) resumeInputRef.current.value = "";
+  };
+
+  const clearResume = () => {
+    setPendingResume(null);
+    setForm((current) => ({
+      ...current,
+      resumeUrl: "",
+      resumeStorageId: null,
+    }));
+    setResumeError("");
+    setSaved(false);
+    if (resumeInputRef.current) resumeInputRef.current.value = "";
+  };
+
   const set = (field: string) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -135,16 +219,15 @@ function HeroAdminForm({ hero }: { hero: HeroData | null }) {
     setError("");
 
     try {
-      let uploadedImageId: Id<"_storage"> | null = form.avatarStorageId;
-      if (pendingImage) {
+      const uploadFile = async (file: File, label: string) => {
         const uploadUrl = await generateUploadUrl();
         const response = await fetch(uploadUrl, {
           method: "POST",
-          headers: { "Content-Type": pendingImage.type },
-          body: pendingImage,
+          headers: { "Content-Type": file.type || "application/pdf" },
+          body: file,
         });
         if (!response.ok) {
-          throw new Error("Image upload failed. Please try again.");
+          throw new Error(`${label} upload failed. Please try again.`);
         }
 
         const result: unknown = await response.json();
@@ -154,10 +237,18 @@ function HeroAdminForm({ hero }: { hero: HeroData | null }) {
           !("storageId" in result) ||
           typeof result.storageId !== "string"
         ) {
-          throw new Error("Image upload returned an invalid response.");
+          throw new Error(`${label} upload returned an invalid response.`);
         }
-        uploadedImageId = result.storageId as Id<"_storage">;
+        return result.storageId as Id<"_storage">;
+      };
+
+      let uploadedImageId: Id<"_storage"> | null = form.avatarStorageId;
+      if (pendingImage) {
+        uploadedImageId = await uploadFile(pendingImage, "Image");
       }
+      const uploadedResumeId = pendingResume
+        ? await uploadFile(pendingResume, "CV")
+        : form.resumeStorageId;
 
       await upsert({
         name: form.name,
@@ -166,11 +257,13 @@ function HeroAdminForm({ hero }: { hero: HeroData | null }) {
         bio: form.bio,
         avatarUrl: uploadedImageId ? undefined : form.avatarUrl || undefined,
         avatarStorageId: uploadedImageId,
-        resumeUrl: form.resumeUrl || undefined,
+        resumeUrl: uploadedResumeId ? undefined : form.resumeUrl || undefined,
+        resumeStorageId: uploadedResumeId,
         location: form.location || undefined,
         email: form.email || undefined,
       });
       setPendingImage(null);
+      setPendingResume(null);
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
     } catch (submitError) {
@@ -286,8 +379,69 @@ function HeroAdminForm({ hero }: { hero: HeroData | null }) {
             <input id="hero-avatar-url" className="input" value={form.avatarUrl} onChange={handleAvatarUrlChange} placeholder="https://..." />
           </div>
           <div className="form-group">
-            <label className="form-label">Resume URL</label>
-            <input className="input" value={form.resumeUrl} onChange={set("resumeUrl")} placeholder="https://..." />
+            <span className="form-label">CV / Resume (PDF)</span>
+            <div
+              className={styles.resumeDropzone}
+              data-dragging={isResumeDragging}
+              onDragEnter={handleResumeDragEnter}
+              onDragOver={(e) => {
+                e.preventDefault();
+                if (!saving && Array.from(e.dataTransfer.types).includes("Files")) {
+                  e.dataTransfer.dropEffect = "copy";
+                  setIsResumeDragging(true);
+                }
+              }}
+              onDragLeave={handleResumeDragLeave}
+              onDrop={handleResumeDrop}
+            >
+              <span className={styles.resumeFileName} aria-live="polite">
+                {pendingResume?.name ||
+                  (form.resumeStorageId
+                    ? "A CV is uploaded"
+                    : form.resumeUrl
+                      ? "Using external CV URL"
+                      : "No CV uploaded")}
+              </span>
+              <input
+                ref={resumeInputRef}
+                id="hero-resume"
+                className="sr-only"
+                type="file"
+                accept="application/pdf,.pdf"
+                onChange={handleResumeChange}
+                disabled={saving}
+              />
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => resumeInputRef.current?.click()}
+                  disabled={saving}
+                >
+                  {form.resumeStorageId || pendingResume ? "Replace CV" : "Upload CV"}
+                </button>
+                {(form.resumeStorageId || pendingResume || form.resumeUrl) && (
+                  <button type="button" className="btn btn-ghost" onClick={clearResume} disabled={saving}>
+                    Remove CV
+                  </button>
+                )}
+              </div>
+              <span className={styles.resumeHelp}>
+                {isResumeDragging
+                  ? "Drop your PDF here"
+                  : "Drag a PDF here or choose a file. PDF only, up to 10 MB."}
+              </span>
+            </div>
+            {resumeError && <span className={styles.projectImageError} role="alert">{resumeError}</span>}
+            <label className="form-label mt-4" htmlFor="hero-resume-url">Or use an external CV URL</label>
+            <input
+              id="hero-resume-url"
+              className="input"
+              type="url"
+              value={form.resumeUrl}
+              onChange={handleResumeUrlChange}
+              placeholder="https://..."
+            />
           </div>
         </div>
       </div>

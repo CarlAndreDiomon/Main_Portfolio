@@ -13,7 +13,7 @@ import AchievementsAdmin from "./panels/AchievementsAdmin";
 import SocialsAdmin from "./panels/SocialsAdmin";
 import MessagesAdmin from "./panels/MessagesAdmin";
 import Link from "next/link";
-import { ArrowLeftFromLine } from "lucide";
+import { ArrowUpRight } from "lucide-react";
 
 type Panel =
   | "hero"
@@ -254,17 +254,13 @@ export default function AdminPanel() {
         </div>
 
         <div className="mt-4 flex flex-row gap-2 border-t border-white/5 pt-4 md:mt-6 md:flex-col md:pt-6">
-          <a
+          <Link
             href="/"
             className="flex min-h-10 flex-1 items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-zinc-400 transition-all hover:bg-white/5 hover:text-white md:flex-none"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
-            </svg>
+            <ArrowUpRight aria-hidden="true" className="size-4" />
             View Live Portfolio
-          </a>
+          </Link>
           <button
             onClick={() => {
               setAuthedHash(null);

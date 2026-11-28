@@ -1,13 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { useMutation } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
+import {
+  AlertCircle,
+  CircleCheck,
+  Clock3,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Send,
+} from "lucide-react";
 import { api } from "../../convex/_generated/api";
+import SectionHeading from "./SectionHeading";
 
 export default function ContactSection() {
   const send = useMutation(api.contact.send);
+  const hero = useQuery(api.hero.get);
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const email = hero?.email?.trim();
+  const location = hero?.location?.trim();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -33,104 +46,107 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#0d0d14] relative border-t border-white/5">
+    <section
+      id="contact"
+      className="border-t border-(--border) bg-(--bg-primary) py-20 sm:py-24"
+    >
       <div className="site-container">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-400 border border-violet-500/20 mb-3 tracking-wide">
-            📬 Get In Touch
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">
-            Let&apos;s <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Connect</span>
-          </h2>
-          <p className="text-zinc-400 text-base sm:text-lg">
-            Have a project in mind, an engineering problem to solve, or just want to chat?
-          </p>
-        </div>
+        <SectionHeading
+          icon={MessageCircle}
+          eyebrow="Get In Touch"
+          title="Let's Connect"
+          description="Have an OJT opportunity, web project in mind, or just want to collaborate?"
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Info Cards Column */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
-            <div className="flex items-center gap-4 p-5 rounded-2xl bg-[#12121c] border border-white/10 hover:border-violet-500/30 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-400 flex items-center justify-center shrink-0 shadow-inner">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
+        <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-6 lg:grid-cols-5 lg:gap-8">
+          <div className="flex flex-col gap-3 lg:col-span-2">
+            <article className="flex items-start gap-4 rounded-xl border border-(--border) bg-(--bg-card) p-5 transition hover:border-sky-500/40">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-(--button-accent-border) bg-(--button-accent-background) text-(--button-accent-text)">
+                <Mail aria-hidden="true" className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="mb-1 text-sm font-bold text-(--text-primary)">Direct Email</h3>
+                {email ? (
+                  <a
+                    className="break-all text-sm text-(--button-accent-text) hover:underline"
+                    href={`mailto:${email}`}
+                  >
+                    {email}
+                  </a>
+                ) : (
+                  <p className="text-sm text-(--text-secondary)">
+                    Use the contact form to get in touch.
+                  </p>
+                )}
               </div>
-              <div>
-                <h4 className="text-sm font-bold text-white mb-0.5">Direct Email</h4>
-                <p className="text-xs text-zinc-400">Available for contract &amp; full-time roles</p>
-              </div>
-            </div>
+            </article>
 
-            <div className="flex items-center gap-4 p-5 rounded-2xl bg-[#12121c] border border-white/10 hover:border-violet-500/30 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 shadow-inner">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </div>
+            <article className="flex items-start gap-4 rounded-xl border border-(--border) bg-(--bg-card) p-5 transition hover:border-sky-500/40">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-(--button-accent-border) bg-(--button-accent-background) text-(--button-accent-text)">
+                <MapPin aria-hidden="true" className="size-5" />
+              </span>
               <div>
-                <h4 className="text-sm font-bold text-white mb-0.5">Location &amp; Remote</h4>
-                <p className="text-xs text-zinc-400">Philippines · Worldwide Remote Friendly</p>
+                <h3 className="mb-1 text-sm font-bold text-(--text-primary)">Availability</h3>
+                <p className="text-sm leading-relaxed text-(--text-secondary)">
+                  Open to OJT positions, internships, and web projects.
+                  {location ? ` Based in ${location}.` : ""}
+                </p>
               </div>
-            </div>
+            </article>
 
-            <div className="flex items-center gap-4 p-5 rounded-2xl bg-[#12121c] border border-white/10 hover:border-violet-500/30 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center shrink-0 shadow-inner">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-              </div>
+            <article className="flex items-start gap-4 rounded-xl border border-(--border) bg-(--bg-card) p-5 transition hover:border-sky-500/40">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-(--button-accent-border) bg-(--button-accent-background) text-(--button-accent-text)">
+                <Clock3 aria-hidden="true" className="size-5" />
+              </span>
               <div>
-                <h4 className="text-sm font-bold text-white mb-0.5">Fast Response</h4>
-                <p className="text-xs text-zinc-400">Messages trigger live Convex admin alerts</p>
+                <h3 className="mb-1 text-sm font-bold text-(--text-primary)">Fast Response</h3>
+                <p className="text-sm text-(--text-secondary)">
+                  Typically responds within 24 hours.
+                </p>
               </div>
-            </div>
+            </article>
           </div>
 
-          {/* Form */}
           <form
             onSubmit={handleSubmit}
-            className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[#12121c] border border-white/10 flex flex-col gap-4 shadow-xl relative"
+            className="flex flex-col gap-5 rounded-xl border border-(--border) bg-(--bg-card) p-5 sm:p-7 lg:col-span-3"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-zinc-300" htmlFor="contact-name">
+                <label className="text-sm font-medium text-(--text-primary)" htmlFor="contact-name">
                   Your Name *
                 </label>
                 <input
                   id="contact-name"
                   name="name"
                   type="text"
-                  placeholder="e.g. Alex Smith"
+                  placeholder="e.g. Alex Wong"
                   required
                   value={form.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0a0a0f] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all"
+                  className="w-full rounded-lg border border-(--border) bg-(--bg-primary) px-3.5 py-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-zinc-300" htmlFor="contact-email">
+                <label className="text-sm font-medium text-(--text-primary)" htmlFor="contact-email">
                   Your Email *
                 </label>
                 <input
                   id="contact-email"
                   name="email"
                   type="email"
-                  placeholder="alex@company.com"
+                  placeholder="alex@example.com"
                   required
                   value={form.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0a0a0f] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all"
+                  className="w-full rounded-lg border border-(--border) bg-(--bg-primary) px-3.5 py-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-300" htmlFor="contact-subject">
+              <label className="text-sm font-medium text-(--text-primary)" htmlFor="contact-subject">
                 Subject
               </label>
               <input
@@ -140,37 +156,42 @@ export default function ContactSection() {
                 placeholder="What is this regarding?"
                 value={form.subject}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-[#0a0a0f] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all"
+                className="w-full rounded-lg border border-(--border) bg-(--bg-primary) px-3.5 py-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-300" htmlFor="contact-message">
+              <label className="text-sm font-medium text-(--text-primary)" htmlFor="contact-message">
                 Message *
               </label>
               <textarea
                 id="contact-message"
                 name="message"
-                rows={5}
-                placeholder="Tell me about your product vision, timeline, or requirements..."
+                rows={4}
+                placeholder="Tell me about the opportunity or project..."
                 required
                 value={form.message}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-[#0a0a0f] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all resize-none"
+                className="w-full resize-y rounded-lg border border-(--border) bg-(--bg-primary) px-3.5 py-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
               />
             </div>
 
             {status === "sent" && (
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm flex items-center gap-2">
-                <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                </svg>
+              <div
+                role="status"
+                className="flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-3.5 text-sm text-(--text-secondary)"
+              >
+                <CircleCheck aria-hidden="true" className="size-5 shrink-0 text-emerald-500" />
                 Message sent successfully! It has been recorded in the database.
               </div>
             )}
 
             {status === "error" && (
-              <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm">
+              <div
+                role="alert"
+                className="flex items-center gap-2 rounded-lg border border-rose-500/20 bg-rose-500/10 p-3.5 text-sm text-(--text-secondary)"
+              >
+                <AlertCircle aria-hidden="true" className="size-5 shrink-0 text-rose-500" />
                 Failed to send message. Please ensure the backend is running.
               </div>
             )}
@@ -178,13 +199,10 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="button-accent self-start inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-semibold text-sm sm:text-base hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 transition-all cursor-pointer mt-2"
+              className="button-accent mt-1 inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
-              {status === "sending" ? "Dispatching..." : "Send Message"}
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <line x1="22" y1="2" x2="11" y2="13" />
-                <polygon points="22 2 15 22 11 13 2 9 22 2" />
-              </svg>
+              {status === "sending" ? "Sending..." : "Send Message"}
+              <Send aria-hidden="true" className="size-4" />
             </button>
           </form>
         </div>

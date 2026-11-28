@@ -1,10 +1,11 @@
 "use client";
 
 import { useQuery } from "convex/react";
+import { Cloud, Code2, Database, Monitor, Zap } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { api } from "../../convex/_generated/api";
 import Skeleton from "./Skeleton";
-
-const CATEGORIES = ["Frontend", "Backend", "Database", "DevOps", "Tools"];
+import SectionHeading from "./SectionHeading";
 
 const DEMO_SKILLS = [
   { _id: "s1", name: "React / Next.js 15+", category: "Frontend", level: 95, order: 0 },
@@ -19,35 +20,44 @@ const DEMO_SKILLS = [
   { _id: "s10", name: "CI/CD & Cloudflare", category: "DevOps", level: 85, order: 1 },
 ];
 
+const SKILL_GROUPS: {
+  title: string;
+  categories: readonly string[];
+  Icon: LucideIcon;
+}[] = [
+  { title: "Frontend Development", categories: ["Frontend"], Icon: Monitor },
+  { title: "Backend & Databases", categories: ["Backend", "Database"], Icon: Database },
+  { title: "Tools & Cloud", categories: ["DevOps", "Tools"], Icon: Cloud },
+];
+
 export default function SkillsSection() {
   const skills = useQuery(api.skills.list);
 
   if (skills === undefined) {
     return (
-      <section id="skills" aria-busy="true" className="py-24 bg-[#0a0a0f] relative">
+      <section
+        id="skills"
+        aria-busy="true"
+        className="border-t border-(--border) bg-(--bg-secondary) py-20 sm:py-24"
+      >
         <div className="site-container">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-400 border border-violet-500/20 mb-3">
-              ⚡ Skills
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4">
-              Tech <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Stack</span>
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <SectionHeading
+            icon={Zap}
+            eyebrow="Tech Stack"
+            title="Skills & Expertise"
+            description="Languages, frameworks, and modern tools I use to build responsive web applications."
+          />
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="space-y-6 rounded-2xl border border-white/10 bg-[#12121c] p-7 sm:p-8">
-                <div className="flex items-center justify-between border-b border-white/5 pb-4">
-                  <Skeleton className="h-6 w-32 rounded-md" />
-                  <Skeleton className="h-6 w-20 rounded-md" />
+              <div key={i} className="space-y-6 rounded-xl border border-(--border) bg-(--bg-card) p-6">
+                <div className="flex items-center justify-between border-b border-(--border) pb-4">
+                  <Skeleton className="h-6 w-36 rounded-md" />
+                  <Skeleton className="h-6 w-16 rounded-full" />
                 </div>
                 {[1, 2, 3].map((row) => (
-                  <div key={row} className="space-y-3">
-                    <div className="flex justify-between">
-                      <Skeleton className="h-4 w-28 rounded-md" />
-                      <Skeleton className="h-4 w-10 rounded-md" />
-                    </div>
-                    <Skeleton className="h-2 w-full rounded-full" />
+                  <div key={row} className="flex gap-2">
+                    <Skeleton className="h-8 w-24 rounded-full" />
+                    <Skeleton className="h-8 w-20 rounded-full" />
                   </div>
                 ))}
               </div>
@@ -60,68 +70,65 @@ export default function SkillsSection() {
 
   const items = skills.length > 0 ? skills : DEMO_SKILLS;
   const categoriesPresent = [...new Set(items.map((s) => s.category))];
+  const knownCategories = new Set(SKILL_GROUPS.flatMap((group) => group.categories));
+  const extraGroups = categoriesPresent
+    .filter((category) => !knownCategories.has(category))
+    .map((category) => ({ title: category, categories: [category], Icon: Code2 }));
+  const groups = [...SKILL_GROUPS, ...extraGroups]
+    .map((group) => ({
+      ...group,
+      skills: items
+        .filter((skill) => group.categories.includes(skill.category))
+        .sort((a, b) => a.order - b.order),
+    }))
+    .filter((group) => group.skills.length > 0);
 
   return (
-    <section id="skills" className="py-24 bg-[#0a0a0f] relative border-t border-white/5">
+    <section
+      id="skills"
+      className="border-t border-(--border) bg-(--bg-secondary) py-20 sm:py-24"
+    >
       <div className="site-container">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-400 border border-violet-500/20 mb-3 tracking-wide">
-            ⚡ Tech Stack
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">
-            Skills &amp; <span className="bg-linear-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">Expertise</span>
-          </h2>
-          <p className="text-zinc-400 text-base sm:text-lg">
-            Languages, frameworks, and modern tools I leverage to build mission-critical products.
-          </p>
-        </div>
+        <SectionHeading
+          icon={Zap}
+          eyebrow="Tech Stack"
+          title="Skills & Expertise"
+          description="Languages, frameworks, and modern tools I use to build responsive web applications."
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categoriesPresent.map((category) => {
-            const catSkills = items
-              .filter((s) => s.category === category)
-              .sort((a, b) => a.order - b.order);
-
-            return (
-              <div
-                key={category}
-                className="rounded-2xl bg-[#12121c] border border-white/10 p-7 sm:p-8 hover:border-violet-500/40 hover:shadow-xl hover:shadow-violet-500/5 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/5">
-                    <h3 className="text-lg font-bold text-white tracking-wide">
-                      {category}
-                    </h3>
-                    <span className="text-xs font-mono text-violet-400 font-medium px-2.5 py-1 rounded-md bg-violet-500/10 border border-violet-500/20">
-                      {catSkills.length} skills
-                    </span>
-                  </div>
-
-                  <div className="space-y-4.5">
-                    {catSkills.map((skill) => (
-                      <div key={skill._id}>
-                        <div className="flex items-center justify-between text-xs font-medium mb-2">
-                          <span className="flex items-center gap-2 text-zinc-200 font-medium">
-                            {"icon" in skill && typeof skill.icon === "string" && skill.icon && (
-                              <span aria-hidden="true">{skill.icon}</span>
-                            )}
-                            {skill.name}
-                          </span>
-                          <span className="font-mono text-zinc-400">{skill.level}%</span>
-                        </div>
-                        <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-linear-to-r from-violet-500 to-cyan-400 transition-all duration-500"
-                            style={{ width: `${skill.level}%` }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {groups.map(({ title, Icon, skills: groupSkills }) => (
+            <article
+              key={title}
+              className="rounded-xl border border-(--border) bg-(--bg-card) p-6 transition hover:border-sky-500/40 hover:shadow-lg"
+            >
+              <div className="mb-5 flex items-center justify-between gap-3 border-b border-(--border) pb-4">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-(--button-accent-border) bg-(--button-accent-background) text-(--button-accent-text)">
+                    <Icon aria-hidden="true" className="size-5" />
+                  </span>
+                  <h3 className="text-base font-bold text-(--text-primary)">{title}</h3>
                 </div>
+                <span className="shrink-0 rounded-full bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-(--button-accent-text)">
+                  {groupSkills.length} {groupSkills.length === 1 ? "skill" : "skills"}
+                </span>
               </div>
-            );
-          })}
+
+              <div className="flex flex-wrap gap-2">
+                {groupSkills.map((skill) => (
+                  <span
+                    key={skill._id}
+                    title={`${skill.name}: ${skill.level}%`}
+                    aria-label={`${skill.name}: ${skill.level}% proficiency`}
+                    className="inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--bg-primary) px-3 py-2 text-sm text-(--text-secondary)"
+                  >
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-sky-500" />
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

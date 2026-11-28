@@ -16,6 +16,7 @@ const PLACEHOLDER = {
   avatarUrl: "",
   avatarImageUrl: "",
   resumeUrl: "",
+  resumeFileUrl: null,
 };
 
 function SocialIcon({ platform }: { platform: string }) {
@@ -51,6 +52,7 @@ export default function HeroSection() {
   const isLoading = hero === undefined;
   const data = hero ?? PLACEHOLDER;
   const imageUrl = data.avatarImageUrl || data.avatarUrl;
+  const cvHref = data.resumeFileUrl ? "/api/cv" : data.resumeUrl;
   const socialLinks = [...(socials ?? [])]
     .sort((a, b) => a.order - b.order)
     .slice(0, 3);
@@ -212,12 +214,26 @@ export default function HeroSection() {
             >
               Get in Touch
             </a>
+            {!isLoading && cvHref && (
+              <a
+                href={cvHref}
+                download={data.resumeFileUrl ? "CV.pdf" : undefined}
+                target={data.resumeFileUrl ? undefined : "_blank"}
+                rel={data.resumeFileUrl ? undefined : "noopener noreferrer"}
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold text-sky-700 transition-colors hover:bg-sky-500/10"
+              >
+                <svg aria-hidden="true" className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" />
+                </svg>
+                Download CV
+              </a>
+            )}
           </div>
         </div>
 
-        <div className="relative order-1 mx-auto flex w-full max-w-[13rem] justify-center sm:max-w-[18rem] lg:order-2 lg:mt-6 lg:max-w-[18rem] lg:self-start lg:justify-end">
+        <div className="relative order-1 mx-auto flex w-full max-w-[16rem] justify-center sm:max-w-[18rem] lg:order-2 lg:mt-6 lg:max-w-[18rem] lg:self-start lg:justify-end">
           <div className="absolute inset-8 rounded-full bg-sky-400/15 blur-3xl" aria-hidden="true" />
-          <figure className="relative aspect-square w-full overflow-hidden rounded-2xl border border-(--border) bg-(--bg-card) p-2 shadow-[0_16px_50px_rgba(15,23,42,0.12)] sm:aspect-4/5">
+          <figure className="relative aspect-4/5 w-full overflow-hidden rounded-2xl border border-(--border) bg-(--bg-card) p-2 shadow-[0_16px_50px_rgba(15,23,42,0.12)]">
             <div className="relative h-full w-full overflow-hidden rounded-xl bg-(--bg-secondary)">
               {imageUrl ? (
                 <Image

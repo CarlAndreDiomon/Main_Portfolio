@@ -17,6 +17,7 @@ export default defineSchema({
     avatarUrl: v.optional(v.string()),
     avatarStorageId: v.optional(v.id("_storage")),
     resumeUrl: v.optional(v.string()),
+    resumeStorageId: v.optional(v.id("_storage")),
     location: v.optional(v.string()),
     email: v.optional(v.string()),
   }),
@@ -58,6 +59,8 @@ export default defineSchema({
     company: v.string(),
     role: v.string(),
     description: v.string(),
+    dateLabel: v.optional(v.string()),
+    highlights: v.optional(v.array(v.string())),
     startDate: v.string(),
     endDate: v.optional(v.string()), // null = current
     location: v.optional(v.string()),
