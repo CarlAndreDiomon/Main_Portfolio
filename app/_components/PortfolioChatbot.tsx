@@ -107,7 +107,7 @@ function ChatPanel({ onClose }: { onClose: () => void }) {
           </span>
           <div>
             <h2 className="text-sm font-semibold text-(--text-primary)">Portfolio Q&amp;A</h2>
-            <p className="text-xs text-(--text-muted)">Powered by Gemini</p>
+            <p className="text-xs text-(--text-muted)">Powered by AI</p>
           </div>
         </div>
         <button
