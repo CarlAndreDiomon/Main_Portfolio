@@ -2,6 +2,7 @@ import { query, mutation, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
 import { type Doc } from "./_generated/dataModel";
 import schema from "./schema";
+import { requireAdmin } from "./adminAuth";
 
 async function withImageUrls(ctx: QueryCtx, projects: Doc<"projects">[]) {
   return await Promise.all(
@@ -38,6 +39,7 @@ export const generateUploadUrl = mutation({
   args: {},
   returns: v.string(),
   handler: async (ctx) => {
+    await requireAdmin(ctx);
     return await ctx.storage.generateUploadUrl();
   },
 });
@@ -58,6 +60,7 @@ export const create = mutation({
   },
   returns: v.id("projects"),
   handler: async (ctx, args) => {
+    await requireAdmin(ctx);
     return await ctx.db.insert("projects", args);
   },
 });
@@ -79,6 +82,7 @@ export const update = mutation({
   },
   returns: v.null(),
   handler: async (ctx, { id, ...rest }) => {
+    await requireAdmin(ctx);
     const { imageStorageId, ...fields } = rest;
     const project = await ctx.db.get(id);
     if (!project) {
@@ -105,6 +109,7 @@ export const remove = mutation({
   args: { id: v.id("projects") },
   returns: v.null(),
   handler: async (ctx, { id }) => {
+    await requireAdmin(ctx);
     const project = await ctx.db.get(id);
     if (project?.imageStorageId) {
       await ctx.storage.delete(project.imageStorageId);

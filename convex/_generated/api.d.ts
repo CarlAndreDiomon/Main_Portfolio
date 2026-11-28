@@ -10,12 +10,15 @@
 
 import type * as achievements from "../achievements.js";
 import type * as admin from "../admin.js";
+import type * as adminAuth from "../adminAuth.js";
+import type * as auth from "../auth.js";
 import type * as contact from "../contact.js";
 import type * as experience from "../experience.js";
 import type * as hero from "../hero.js";
 import type * as projects from "../projects.js";
 import type * as skills from "../skills.js";
 import type * as socials from "../socials.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -26,12 +29,15 @@ import type {
 declare const fullApi: ApiFromModules<{
   achievements: typeof achievements;
   admin: typeof admin;
+  adminAuth: typeof adminAuth;
+  auth: typeof auth;
   contact: typeof contact;
   experience: typeof experience;
   hero: typeof hero;
   projects: typeof projects;
   skills: typeof skills;
   socials: typeof socials;
+  users: typeof users;
 }>;
 
 /**
@@ -60,4 +66,7 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
+  authGoogle: import("@convex-dev/auth/components/google/_generated/component.js").ComponentApi<"authGoogle">;
+};

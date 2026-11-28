@@ -1,6 +1,7 @@
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import schema from "./schema";
+import { requireAdmin } from "./adminAuth";
 
 export const get = query({
   args: {},
@@ -31,6 +32,7 @@ export const generateUploadUrl = mutation({
   args: {},
   returns: v.string(),
   handler: async (ctx) => {
+    await requireAdmin(ctx);
     return await ctx.storage.generateUploadUrl();
   },
 });
@@ -50,6 +52,7 @@ export const upsert = mutation({
   },
   returns: v.null(),
   handler: async (ctx, args) => {
+    await requireAdmin(ctx);
     const { avatarStorageId, resumeStorageId, ...profile } = args;
     const existing = await ctx.db.query("hero").first();
     if (existing) {

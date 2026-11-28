@@ -1,6 +1,7 @@
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import schema from "./schema";
+import { requireAdmin } from "./adminAuth";
 
 export const list = query({
   args: {},
@@ -26,6 +27,7 @@ export const create = mutation({
   },
   returns: v.id("experience"),
   handler: async (ctx, args) => {
+    await requireAdmin(ctx);
     return await ctx.db.insert("experience", args);
   },
 });
@@ -47,6 +49,7 @@ export const update = mutation({
   },
   returns: v.null(),
   handler: async (ctx, { id, ...rest }) => {
+    await requireAdmin(ctx);
     await ctx.db.patch(id, rest);
   },
 });
@@ -55,6 +58,7 @@ export const remove = mutation({
   args: { id: v.id("experience") },
   returns: v.null(),
   handler: async (ctx, { id }) => {
+    await requireAdmin(ctx);
     await ctx.db.delete(id);
   },
 });

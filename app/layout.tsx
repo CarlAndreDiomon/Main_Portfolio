@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
-import { ConvexClientProvider } from "./_providers/ConvexProvider";
+import { ConvexAuthNextjsServerProvider } from "../lib/convexAuth";
 import { ThemeProvider } from "./_providers/ThemeProvider";
 
 export const metadata: Metadata = {
@@ -34,7 +35,11 @@ export default function RootLayout({
       </head>
       <body>
         <ThemeProvider>
-          <ConvexClientProvider>{children}</ConvexClientProvider>
+          <Suspense>
+            <ConvexAuthNextjsServerProvider>
+              {children}
+            </ConvexAuthNextjsServerProvider>
+          </Suspense>
         </ThemeProvider>
       </body>
     </html>
