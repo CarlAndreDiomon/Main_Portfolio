@@ -12,6 +12,7 @@ import type * as achievements from "../achievements.js";
 import type * as admin from "../admin.js";
 import type * as adminAuth from "../adminAuth.js";
 import type * as auth from "../auth.js";
+import type * as chat from "../chat.js";
 import type * as contact from "../contact.js";
 import type * as experience from "../experience.js";
 import type * as hero from "../hero.js";
@@ -31,6 +32,7 @@ declare const fullApi: ApiFromModules<{
   admin: typeof admin;
   adminAuth: typeof adminAuth;
   auth: typeof auth;
+  chat: typeof chat;
   contact: typeof contact;
   experience: typeof experience;
   hero: typeof hero;
@@ -69,4 +71,5 @@ export declare const internal: FilterApi<
 export declare const components: {
   auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
   authGoogle: import("@convex-dev/auth/components/google/_generated/component.js").ComponentApi<"authGoogle">;
+  agent: import("@convex-dev/agent/_generated/component.js").ComponentApi<"agent">;
 };
