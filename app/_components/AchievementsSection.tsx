@@ -19,6 +19,7 @@ const DEMO_ACHIEVEMENTS = [
     category: "certification",
     date: "2024",
     credentialUrl: "https://aws.amazon.com",
+    placement: "",
     order: 0,
   },
   {
@@ -29,6 +30,7 @@ const DEMO_ACHIEVEMENTS = [
     category: "award",
     date: "2023",
     credentialUrl: "https://devpost.com",
+    placement: "Champion",
     order: 1,
   },
   {
@@ -39,6 +41,7 @@ const DEMO_ACHIEVEMENTS = [
     category: "certification",
     date: "2023",
     credentialUrl: "https://coursera.org",
+    placement: "",
     order: 2,
   },
 ];
@@ -106,9 +109,16 @@ export default function AchievementsSection() {
               </div>
 
               <div className="flex flex-col flex-grow">
-                <span className="inline-flex self-start text-[11px] font-semibold text-violet-400 uppercase tracking-wider mb-1">
-                  {item.category}
-                </span>
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="inline-flex self-start text-[11px] font-semibold text-violet-400 uppercase tracking-wider">
+                    {item.category}
+                  </span>
+                  {item.placement && (
+                    <span className="inline-flex rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                      🏆 {item.placement}
+                    </span>
+                  )}
+                </div>
 
                 <h3 className="text-base font-bold text-white mb-1 leading-snug">
                   {item.title}

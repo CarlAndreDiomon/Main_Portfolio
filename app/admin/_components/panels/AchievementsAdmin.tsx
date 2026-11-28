@@ -6,7 +6,7 @@ import { api } from "../../../../convex/_generated/api";
 import { Id } from "../../../../convex/_generated/dataModel";
 import styles from "./Panel.module.css";
 
-const EMPTY = { title: "", issuer: "", description: "", date: "", badgeUrl: "", credentialUrl: "", category: "certification", order: 0 };
+const EMPTY = { title: "", issuer: "", description: "", date: "", badgeUrl: "", credentialUrl: "", placement: "", category: "certification", order: 0 };
 
 export default function AchievementsAdmin() {
   const items = useQuery(api.achievements.list);
@@ -23,14 +23,14 @@ export default function AchievementsAdmin() {
 
   const startEdit = (a: NonNullable<typeof items>[0]) => {
     setEditId(a._id as Id<"achievements">);
-    setForm({ title: a.title, issuer: a.issuer, description: a.description ?? "", date: a.date, badgeUrl: a.badgeUrl ?? "", credentialUrl: a.credentialUrl ?? "", category: a.category, order: a.order });
+    setForm({ title: a.title, issuer: a.issuer, description: a.description ?? "", date: a.date, badgeUrl: a.badgeUrl ?? "", credentialUrl: a.credentialUrl ?? "", placement: a.placement ?? "", category: a.category, order: a.order });
   };
 
   const reset = () => { setEditId(null); setForm(EMPTY); };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const payload = { ...form, description: form.description || undefined, badgeUrl: form.badgeUrl || undefined, credentialUrl: form.credentialUrl || undefined, order: Number(form.order) };
+    const payload = { ...form, description: form.description || undefined, badgeUrl: form.badgeUrl || undefined, credentialUrl: form.credentialUrl || undefined, placement: form.placement || undefined, order: Number(form.order) };
     if (editId) await update({ id: editId, ...payload });
     else await create(payload);
     setSaved(true); setTimeout(() => setSaved(false), 2000); reset();
@@ -85,6 +85,10 @@ export default function AchievementsAdmin() {
               <label className="form-label">Date</label>
               <input className="input" value={form.date} onChange={set("date")} required placeholder="Jun 2024" />
             </div>
+          </div>
+          <div className="form-group">
+            <label className="form-label">Placement / Rank (optional)</label>
+            <input className="input" value={form.placement} onChange={set("placement")} placeholder="Champion, 1st Runner-Up, 2nd Runner-Up..." />
           </div>
           <div className="form-group">
             <label className="form-label">Description (optional)</label>

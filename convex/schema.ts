@@ -73,33 +73,9 @@ export default defineSchema({
     date: v.string(),
     badgeUrl: v.optional(v.string()),
     credentialUrl: v.optional(v.string()),
+    placement: v.optional(v.string()),
     category: v.string(), // "certification" | "award" | "milestone"
     order: v.number(),
-  }),
-
-  // Blog posts
-  blogs: defineTable({
-    title: v.string(),
-    slug: v.string(),
-    excerpt: v.string(),
-    content: v.string(),
-    coverImageUrl: v.optional(v.string()),
-    tags: v.array(v.string()),
-    published: v.boolean(),
-    publishedAt: v.optional(v.string()),
-    createdAt: v.string(),
-    updatedAt: v.string(),
-  }),
-
-  // Testimonials
-  testimonials: defineTable({
-    name: v.string(),
-    role: v.string(),
-    company: v.string(),
-    content: v.string(),
-    avatarUrl: v.optional(v.string()),
-    order: v.number(),
-    visible: v.boolean(),
   }),
 
   // Contact / messages received

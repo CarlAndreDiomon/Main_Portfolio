@@ -10,8 +10,6 @@ import ProjectsAdmin from "./panels/ProjectsAdmin";
 import SkillsAdmin from "./panels/SkillsAdmin";
 import ExperienceAdmin from "./panels/ExperienceAdmin";
 import AchievementsAdmin from "./panels/AchievementsAdmin";
-import BlogAdmin from "./panels/BlogAdmin";
-import TestimonialsAdmin from "./panels/TestimonialsAdmin";
 import SocialsAdmin from "./panels/SocialsAdmin";
 import MessagesAdmin from "./panels/MessagesAdmin";
 
@@ -21,8 +19,6 @@ type Panel =
   | "skills"
   | "experience"
   | "achievements"
-  | "blog"
-  | "testimonials"
   | "socials"
   | "messages";
 
@@ -32,8 +28,6 @@ const PANELS: { id: Panel; label: string; icon: string }[] = [
   { id: "skills", label: "Skills Stack", icon: "⚡" },
   { id: "experience", label: "Experience", icon: "💼" },
   { id: "achievements", label: "Achievements", icon: "🏆" },
-  { id: "blog", label: "Blog Articles", icon: "📝" },
-  { id: "testimonials", label: "Testimonials", icon: "💬" },
   { id: "socials", label: "Social Links", icon: "🔗" },
   { id: "messages", label: "Inbox Messages", icon: "📬" },
 ];
@@ -220,8 +214,6 @@ export default function AdminPanel() {
     skills: <SkillsAdmin />,
     experience: <ExperienceAdmin />,
     achievements: <AchievementsAdmin />,
-    blog: <BlogAdmin />,
-    testimonials: <TestimonialsAdmin />,
     socials: <SocialsAdmin />,
     messages: <MessagesAdmin />,
   };

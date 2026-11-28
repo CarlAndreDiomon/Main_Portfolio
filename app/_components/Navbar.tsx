@@ -10,8 +10,6 @@ const NAV_LINKS = [
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
   { href: "#achievements", label: "Achievements" },
-  { href: "#testimonials", label: "Reviews" },
-  { href: "#blog", label: "Blog" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -57,7 +55,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-1.5 list-none m-0 p-0">
+        <ul className="hidden lg:flex items-center gap-1.5 list-none m-0 p-0">
           {NAV_LINKS.map(({ href, label }) => (
             <li key={href}>
               <a
@@ -89,7 +87,7 @@ export default function Navbar() {
           onClick={toggleTheme}
           aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-          className="button-accent ml-auto mr-3 flex h-10 w-10 items-center justify-center rounded-lg transition-colors md:ml-0 md:mr-0"
+          className="button-accent ml-auto mr-3 flex h-10 w-10 items-center justify-center rounded-lg transition-colors lg:ml-3 lg:mr-0"
         >
           {theme === "dark" ? (
             <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -105,7 +103,8 @@ export default function Navbar() {
 
         {/* Hamburger */}
         <button
-          className="button-accent md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg transition-colors gap-1.5"
+          type="button"
+          className="button-accent flex lg:hidden flex-col justify-center items-center w-10 h-10 rounded-lg transition-colors gap-1.5"
           aria-label="Toggle menu"
           onClick={() => setMenuOpen((v) => !v)}
         >
@@ -129,7 +128,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className="animate-fade-in flex flex-col gap-2 border-b border-white/10 bg-[#0d0d14]/95 px-4 py-4 shadow-2xl backdrop-blur-xl sm:px-6 sm:py-6 md:hidden">
+        <div className="animate-fade-in flex flex-col gap-2 border-b border-white/10 bg-[#0d0d14]/95 px-4 py-4 shadow-2xl backdrop-blur-xl sm:px-6 sm:py-6 lg:hidden">
           {NAV_LINKS.map(({ href, label }) => (
             <a
               key={href}
