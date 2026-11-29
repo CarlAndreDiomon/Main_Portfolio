@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import "./globals.css";
 import { ConvexAuthNextjsServerProvider } from "../lib/convexAuth";
-import { ThemeProvider } from "./_providers/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "Portfolio — Product Engineer",
@@ -34,13 +33,11 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <ThemeProvider>
-          <Suspense>
-            <ConvexAuthNextjsServerProvider>
-              {children}
-            </ConvexAuthNextjsServerProvider>
-          </Suspense>
-        </ThemeProvider>
+        <Suspense>
+          <ConvexAuthNextjsServerProvider>
+            {children}
+          </ConvexAuthNextjsServerProvider>
+        </Suspense>
       </body>
     </html>
   );

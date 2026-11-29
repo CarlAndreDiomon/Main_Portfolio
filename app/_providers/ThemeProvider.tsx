@@ -5,11 +5,15 @@ import {
   ReactNode,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
-  useSyncExternalStore,
+  useState,
 } from "react";
-
-type Theme = "dark" | "light";
+import {
+  THEME_COOKIE_NAME,
+  THEME_STORAGE_KEY,
+  type Theme,
+} from "./themeSettings";
 
 type ThemeContextValue = {
   theme: Theme;
@@ -17,29 +21,40 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-const THEME_STORAGE_KEY = "portfolio-theme";
 const THEME_CHANGE_EVENT = "portfolio-theme-change";
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const theme = useSyncExternalStore<Theme>(
-    (onStoreChange) => {
-      window.addEventListener("storage", onStoreChange);
-      window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
-      return () => {
-        window.removeEventListener("storage", onStoreChange);
-        window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
-      };
-    },
-    () =>
-      window.localStorage.getItem(THEME_STORAGE_KEY) === "light"
-        ? "light"
-        : "dark",
-    () => "dark"
-  );
+export function ThemeProvider({
+  children,
+  initialTheme,
+}: {
+  children: ReactNode;
+  initialTheme: Theme;
+}) {
+  const [theme, setTheme] = useState<Theme>(initialTheme);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      const nextTheme =
+        window.localStorage.getItem(THEME_STORAGE_KEY) === "light"
+          ? "light"
+          : "dark";
+      document.cookie = `${THEME_COOKIE_NAME}=${nextTheme}; path=/; max-age=31536000; SameSite=Lax`;
+      setTheme(nextTheme);
+    };
+
+    window.addEventListener("storage", syncTheme);
+    window.addEventListener(THEME_CHANGE_EVENT, syncTheme);
+    return () => {
+      window.removeEventListener("storage", syncTheme);
+      window.removeEventListener(THEME_CHANGE_EVENT, syncTheme);
+    };
+  }, []);
 
   const toggleTheme = useCallback(() => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    document.cookie = `${THEME_COOKIE_NAME}=${nextTheme}; path=/; max-age=31536000; SameSite=Lax`;
+    setTheme(nextTheme);
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, [theme]);
 
